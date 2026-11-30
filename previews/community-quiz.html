@@ -11,6 +11,15 @@
     .desktop{max-width:none;height:100dvh;padding:6px;display:flex;flex-direction:column}
     main{flex:1;min-height:0;overflow:auto;visibility:hidden}
     html[data-ready=true] main{visibility:visible}
+    html.duo-preview .desktop{padding:0}
+    html.duo-preview .quiz-window{border:0;background:#fffaf0}
+    html.duo-preview .quiz-window .titlebar{padding:6px 12px;min-height:40px}
+    html.duo-preview .quiz-window .titlebar h2{font-size:16px}
+    html.duo-preview .quiz-controls{padding-bottom:10px}
+    @media(min-width:400px){
+      html.duo-preview .quiz-workspace,html.duo-preview .quiz-workspace.is-revealed{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;margin-inline:8px}
+      html.duo-preview .quiz-placeholder{display:flex}
+    }
     [data-action=home],.brand,footer,#toast{display:none!important}
     .quiz-window .titlebar h2{overflow-wrap:anywhere}
     .quiz-controls{flex-wrap:wrap}
@@ -35,6 +44,7 @@
 // This adapter skips the live app's homepage; it does not grade or rewrite questions.
 window.addEventListener('DOMContentLoaded', () => {
   'use strict';
+  if (new URLSearchParams(location.search).has('duo')) document.documentElement.classList.add('duo-preview');
   const main = document.querySelector('#main');
   const results = new Map();
   let total = 10;
