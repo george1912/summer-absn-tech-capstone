@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Prep · Practice preview</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://george1912.github.io/community-prep/styles.css?v=compact-1">
+  <style>
+    html,body{height:100%;margin:0}body{overflow:hidden;background:#fffdf7}
+    .desktop{max-width:none;height:100dvh;padding:6px;display:flex;flex-direction:column}
+    main{flex:1;min-height:0;overflow:auto;visibility:hidden}
+    html[data-ready=true] main{visibility:visible}
+    [data-action=home],.brand,footer,#toast{display:none!important}
+    .quiz-window .titlebar h2{overflow-wrap:anywhere}
+    .quiz-controls{flex-wrap:wrap}
+    .quiz-controls .btn{max-width:100%}
+    .quiz-toolbar{flex-wrap:wrap}
+    .summary-sheet{padding:20px 12px}
+  </style>
+  <!-- The live app supplies the questions, answer checking, rationales, and UI. -->
+  <script src="https://george1912.github.io/community-prep/data.js" defer></script>
+  <script src="https://george1912.github.io/community-prep/quiz-data.js" defer></script>
+  <script src="https://george1912.github.io/community-prep/blueprint.js" defer></script>
+  <script src="https://george1912.github.io/community-prep/app.js?v=compact-1" defer></script>
+
+</head>
+<body>
+  <div class="desktop"><main id="main" tabindex="-1"></main></div>
+  <!-- Required app hooks; portfolio navigation replaces these homepage controls. -->
+  <div hidden><button id="source-info">About this deck</button></div>
+  <dialog id="about"><button class="window-close">Close</button><button id="reset-progress">Reset study progress</button><div id="reset-confirm" hidden><button id="confirm-reset">Clear progress</button><button id="cancel-reset">Keep progress</button></div></dialog>
+  <div id="toast" role="status"></div>
+<script>
+// This adapter skips the live app's homepage; it does not grade or rewrite questions.
+window.addEventListener('DOMContentLoaded', () => {
+  'use strict';
+  const main = document.querySelector('#main');
+  const results = new Map();
+  let total = 10;
+  let previousMessage = '';
+
+  function send(status) {
+    const correct = [...results.values()].filter(Boolean).length;
+    const message = { type: 'gtool-community-practice', status, total, correct,
+      review: results.size - correct, answered: results.size };
+    const signature = JSON.stringify(message);
+    if (signature === previousMessage) return;
+    previousMessage = signature;
+    // The sandbox gives this frame an opaque origin. Only aggregate practice
+    // counts are sent; the parent verifies this exact frame as the sender.
+    window.parent.postMessage(message, '*');
+  }
+
+  function report() {
+    const round = main.querySelector('.quiz-window .titlebar .right')?.textContent.match(/\d+\s*\/\s*(\d+)/);
+    if (round) total = Number(round[1]);
+    const question = main.querySelector('.quiz-toolbar > span')?.textContent.match(/^Q(\d+)\b/);
+    const verdict = main.querySelector('.answer-label')?.textContent.trim();
+    if (question && (verdict === '✓ Correct' || verdict === 'Another look')) {
+      results.set(Number(question[1]), verdict === '✓ Correct');
+    }
+    send('ready');
+  }
+
+  const start = main.querySelector('[data-action="mixed"]');
+  if (!start || !window.STUDY_DATA?.cards?.length) { send('unavailable'); return; }
+
+  // Record each question once, even when the visitor revisits a checked answer.
+  // A new round clears this preview's counter, independently of the full app.
+  main.addEventListener('click', event => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (action === 'mixed' || action === 'round-review') results.clear();
+  }, true);
+  new MutationObserver(report).observe(main, { childList: true, subtree: true });
+  start.click();
+  if (!main.querySelector('.quiz-window')) { send('unavailable'); return; }
+  document.documentElement.dataset.ready = 'true';
+  report();
+});
+</script>
+</body>
+</html>
