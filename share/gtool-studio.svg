@@ -6,7 +6,7 @@
 <rect x="211" y="78" width="778" height="469" rx="24" fill="url(#grid)"/>
 <rect x="194" y="309" width="6" height="6" fill="#778b9b"/>
 <rect x="558" y="560" width="84" height="4" rx="2" fill="#a6b0ad"/>
-<text x="600" y="160" fill="#283139" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="600" letter-spacing="-1">GTool Studio</text>
+<text x="600" y="160" fill="#283139" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="600" letter-spacing="-1">GToolStudios</text>
 <g transform="translate(512 212) scale(5.5)"><path d="M2 6h4V2h6v4h8V2h6v4h4v10h-4v4h-4v4h-4v4h-4v-4h-4v-4H6v-4H2z" fill="#2c4fa8"/><path d="M5 14h5v-4h3v10h3v-7h3v2h6" fill="none" stroke="#faf7ee" stroke-width="2" stroke-linejoin="miter"/></g>
 <text x="600" y="470" fill="#2c4fa8" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="25">Tools that make nursing school a little easier.</text>
 </svg>
