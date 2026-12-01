@@ -1,7 +1,7 @@
 {
   "name": "GToolStudios",
   "short_name": "GToolStudios",
-  "description": "Tools that make nursing school a little easier.",
+  "description": "Tools, experiments, and lessons from nursing school.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
