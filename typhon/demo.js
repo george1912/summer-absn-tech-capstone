@@ -7,6 +7,8 @@ fill.addEventListener('click', () => {
   document.getElementById('demo-check').checked = true;
   document.getElementById('demo-status').textContent = 'Filled. Your turn to review the entry.';
   fill.disabled = true;
+  fill.textContent = 'Profile applied';
+  document.getElementById('demo-status').classList.add('complete');
   reset.hidden = false;
 });
 reset.addEventListener('click', () => {
@@ -15,6 +17,8 @@ reset.addEventListener('click', () => {
   document.getElementById('demo-check').checked = false;
   document.getElementById('demo-status').textContent = 'This example stays on this page.';
   fill.disabled = false;
+  fill.textContent = 'Apply sample profile';
+  document.getElementById('demo-status').classList.remove('complete');
   reset.hidden = true;
   fill.focus();
 });
