@@ -1,0 +1,28 @@
+{
+  "version": "0.4.0",
+  "sourceCommit": "dc684c28a411e7950cfc596207bef6dd43c74cf1",
+  "sha256": "59924e1aa70b1c69d7850c3f3b0dcc12fae63161976256763604bacc1a69b3fe",
+  "workflowUnchanged": true,
+  "emptyProfileDefaults": [
+    "course",
+    "clinicalFaculty",
+    "clinicalSite"
+  ],
+  "files": [
+    "manifest.json",
+    "popup/popup.html",
+    "popup/popup.js",
+    "src/config.js",
+    "src/debugToolkit.js",
+    "src/fillEngine.js",
+    "src/contentScript.js",
+    "assets/icons/icon-16.png",
+    "assets/icons/icon-32.png",
+    "assets/icons/icon-48.png",
+    "assets/icons/icon-128.png",
+    "READ-ME.txt"
+  ],
+  "embeddedOpenAIKeyDetected": false,
+  "personSpecificProfileDefaultsPresent": false,
+  "publicationStatus": "public-download-with-user-supplied-api-key"
+}
